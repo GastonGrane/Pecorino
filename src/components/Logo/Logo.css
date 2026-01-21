@@ -1,0 +1,45 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.logo-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Tamaños de logo */
+.logo.logo-sm .logo-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.logo.logo-sm .logo-text {
+  font-size: 1.2rem;
+}
+
+.logo.logo-lg .logo-icon {
+  width: 80px;
+  height: 80px;
+}
+
+.logo.logo-lg .logo-text {
+  font-size: 2.5rem;
+}
+
+.logo.logo-xl .logo-icon {
+  width: 150px;
+  height: 150px;
+}
+
+.logo.logo-xl .logo-text {
+  font-size: 4rem;
+}

@@ -1,0 +1,134 @@
+/* --- Contenedor Principal --- */
+.menu-section {
+  padding: var(--spacing-xl) 0;
+  background-color: var(--background-color);
+  /* Evita que el scroll horizontal del carrusel estire la página web entera */
+  overflow: hidden; 
+  /* CRUCIAL: Evita que el usuario seleccione texto azul al arrastrar el carrusel */
+  user-select: none; 
+  -webkit-user-select: none;
+}
+
+.menu-section-subtitle {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-lg);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --- El Carrusel (Pista deslizante) --- */
+.menu-carousel {
+  display: flex;
+  gap: var(--spacing-md); /* Espacio entre tarjetas */
+  
+  /* Padding vertical para que no se corten las sombras de las cards */
+  padding: var(--spacing-md) 0; 
+  
+  /* Ocultamos la barra de scroll nativa para controlarlo con JS */
+  overflow-x: hidden; 
+  
+  /* UX: Manito abierta para indicar que se puede agarrar */
+  cursor: grab; 
+  
+  /* Optimización de rendimiento para animaciones suaves */
+  will-change: scroll-position;
+  
+  /* Para navegadores que no soportan overflow-x: hidden correctamente */
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+}
+
+.menu-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Estado cuando el usuario hace clic y arrastra */
+.menu-carousel:active {
+  cursor: grabbing;
+}
+
+/* --- Envoltorio de cada tarjeta --- */
+.menu-card-wrapper {
+  /* CRUCIAL: flex-shrink 0 obliga al navegador a NO encoger las tarjetas
+     para que quepan en pantalla. Esto fuerza el desbordamiento (scroll). */
+  flex-shrink: 0;
+  
+  /* Define un ancho base fijo o relativo para el cálculo matemático.
+     Asegúrate de que este ancho + el gap coincidan con lo que esperas. */
+  width: 350px; 
+  
+  /* Centrado vertical si las tarjetas tienen alturas distintas */
+  display: flex;
+  justify-content: center;
+}
+
+/* Asegura que la imagen dentro de la card no se arrastre "fantasma" */
+.menu-card-wrapper img {
+  pointer-events: none;
+}
+
+/* --- Botones de Navegación --- */
+.menu-navigation {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  /* Aseguramos que los botones estén por encima si algo se superpone */
+  position: relative; 
+  z-index: 2;
+}
+
+.menu-nav-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--primary-color);
+  background-color: transparent;
+  color: var(--primary-color);
+  font-size: 1.5rem; /* Flechas un poco más grandes */
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 4px; /* Pequeño ajuste visual para centrar la flecha */
+}
+
+.menu-nav-btn:hover {
+  background-color: var(--primary-color);
+  color: #fff; /* Asumiendo que quieres texto blanco al hacer hover */
+  transform: scale(1.1); /* Pequeño efecto de zoom */
+}
+
+.menu-nav-btn:active {
+  transform: scale(0.95); /* Efecto de click presionado */
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .menu-section-subtitle {
+    font-size: 1rem;
+    padding: 0 var(--spacing-sm);
+  }
+
+  .menu-carousel {
+    gap: var(--spacing-sm); /* Menos espacio entre cards en móvil */
+  }
+
+  .menu-card-wrapper {
+    width: 280px; /* Tarjetas un poco más angostas en móvil */
+  }
+  
+  .menu-nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  
+  /* Opcional: En móviles a veces se ocultan las flechas porque el touch es intuitivo */
+  /* .menu-navigation { display: none; } */
+}
